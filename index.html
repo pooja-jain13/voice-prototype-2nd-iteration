@@ -326,8 +326,11 @@ svg{display:block;flex:none}
 .inl-slot{background:#ebebf0;padding:0 16px 16px}
 .bci{padding:0 16.2px 4px;margin-top:12px}
 .lc-wrap{padding:10px 16px 0}
+.res-h+.rows,.lc-wrap+.res-h{}
 .lc{background:#fff;border:1px solid #e8ebf0;border-radius:16px;box-shadow:0 4px 14px rgba(64,77,178,.08);padding:18px 18px 16px;display:flex;flex-direction:column}
 .lc-hd{display:flex;align-items:center;justify-content:space-between}
+.lc-chip{width:94px}
+.lc-x{width:28px;height:28px;margin:-6px -6px -6px 0;display:grid;place-items:center}
 .lc-t{margin-top:14px;font-family:var(--display);font-weight:700;font-size:19px;letter-spacing:-.057px;color:#0b0f1a}
 .lc-b{margin-top:8px;font-size:14.5px;line-height:20px;color:#4a4d55}
 .lc-b b{font-weight:600;color:#0b0f1a}
@@ -336,6 +339,12 @@ svg{display:block;flex:none}
 .lc-btn:active{filter:brightness(.92)}
 .lc-fine{margin-top:10px;text-align:center;font-size:11.5px;letter-spacing:.0575px;color:#8a8d93}
 .bci .inl-t2 b{font-weight:600}
+.bci-row{display:flex;align-items:center;gap:15px}
+.bci-vfs{flex:none;display:block;width:46px;height:49px}
+.bci-row .inl-ct-sm{gap:15px}
+.inl-ct-sm .inl-t1{flex:1;min-width:0}
+.inl-orb-sm{width:28px;height:28px;border-radius:14px;box-shadow:0 3.3px 8.2px rgba(20,102,240,.35)}
+.inl-t1{flex:1;min-width:0}
 .bci-demo{display:flex;align-items:center;gap:10px;background:#f4f6fa;border-radius:10px;padding:8px 8px 8px 10px}
 .bci-vf{flex:none;display:block;width:52px;height:56px}
 .bci-res{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
@@ -683,7 +692,9 @@ inlWave:'<svg width="54" height="12" viewBox="0 0 54 12" fill="none" xmlns="http
 inlBolt:'<svg width="11" height="11" viewBox="0 0 11 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6.1875 0.916626L2.0625 6.18746H5.04167L4.58333 10.0833L8.9375 4.81246H5.95833L6.1875 0.916626Z" fill="#E59A0B"/></svg>',
 inlMicBtn:'<svg width="19" height="19" viewBox="0 0 19 19" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4.5918 8.70833C4.5918 10.0101 5.10892 11.2586 6.02941 12.179C6.94991 13.0995 8.19836 13.6167 9.50013 13.6167M9.50013 13.6167C10.8019 13.6167 12.0504 13.0995 12.9708 12.179C13.8913 11.2586 14.4085 10.0101 14.4085 8.70833M9.50013 13.6167V16.625M9.50013 2.375C8.87024 2.375 8.26615 2.62522 7.82075 3.07062C7.37535 3.51602 7.12513 4.12011 7.12513 4.75V8.70833C7.12513 9.33822 7.37535 9.94231 7.82075 10.3877C8.26615 10.8331 8.87024 11.0833 9.50013 11.0833C10.13 11.0833 10.7341 10.8331 11.1795 10.3877C11.6249 9.94231 11.8751 9.33822 11.8751 8.70833V4.75C11.8751 4.12011 11.6249 3.51602 11.1795 3.07062C10.7341 2.62522 10.13 2.375 9.50013 2.375Z" stroke-width="1.6625" stroke-linecap="round" stroke-linejoin="round" stroke="white"/></svg>',
 bciViewfinder:'<svg width="52" height="56" viewBox="0 0 52 56" fill="none" xmlns="http://www.w3.org/2000/svg"><g clip-path="url(#bci_clip)"><path d="M45.7241 0H6.27586C2.8098 0 0 2.8098 0 6.27586V49.3103C0 52.7764 2.8098 55.5862 6.27586 55.5862H45.7241C49.1902 55.5862 52 52.7764 52 49.3103V6.27586C52 2.8098 49.1902 0 45.7241 0Z" fill="url(#bci_p0)"/><path d="M38.9997 15.2415H12.9997C11.7618 15.2415 10.7583 16.245 10.7583 17.4828V37.207C10.7583 38.4449 11.7618 39.4484 12.9997 39.4484H38.9997C40.2376 39.4484 41.2411 38.4449 41.2411 37.207V17.4828C41.2411 16.245 40.2376 15.2415 38.9997 15.2415Z" fill="white"/><path d="M15.1965 19.7242H14.3447V33.1725H15.1965V19.7242Z" fill="#111111"/><path d="M16.8555 19.7242H16.4297V33.1725H16.8555V19.7242Z" fill="#111111"/><path d="M19.3653 19.7242H18.9395V33.1725H19.3653V19.7242Z" fill="#111111"/><path d="M21.4503 19.7242H21.0244V33.1725H21.4503V19.7242Z" fill="#111111"/><path d="M23.5348 19.7242H22.6831V33.1725H23.5348V19.7242Z" fill="#111111"/><path d="M26.0445 19.7242H25.6187V33.1725H26.0445V19.7242Z" fill="#111111"/><path d="M28.1296 19.7242H27.2778V33.1725H28.1296V19.7242Z" fill="#111111"/><path d="M30.6394 19.7242H29.3618V33.1725H30.6394V19.7242Z" fill="#111111"/><path d="M32.7243 19.7242H31.8726V33.1725H32.7243V19.7242Z" fill="#111111"/><path d="M34.3829 19.7242H33.957V33.1725H34.3829V19.7242Z" fill="#111111"/><path d="M36.4669 19.7242H36.041V33.1725H36.4669V19.7242Z" fill="#111111"/><path d="M38.9776 19.7242H38.5518V33.1725H38.9776V19.7242Z" fill="#111111"/><path d="M41.0622 19.7242H40.2104V33.1725H41.0622V19.7242Z" fill="#111111"/><text x="26" y="37" text-anchor="middle" font-size="2.69" fill="#111111" font-family="-apple-system,system-ui,sans-serif">0 16000 27512 0</text><path d="M6.27588 13.4482V8.96541C6.27588 8.25207 6.55925 7.56795 7.06366 7.06354C7.56807 6.55913 8.25219 6.27576 8.96553 6.27576H13.4483M38.5517 6.27576H43.0345C43.7478 6.27576 44.432 6.55913 44.9364 7.06354C45.4408 7.56795 45.7242 8.25207 45.7242 8.96541V13.4482M45.7242 42.1378V46.6206C45.7242 47.3339 45.4408 48.0181 44.9364 48.5225C44.432 49.0269 43.7478 49.3102 43.0345 49.3102H38.5517M13.4483 49.3102H8.96553C8.25219 49.3102 7.56807 49.0269 7.06366 48.5225C6.55925 48.0181 6.27588 47.3339 6.27588 46.6206V42.1378" stroke-width="1.16552" stroke-linecap="round" stroke="white"/><path d="M47.5169 23.3104H4.48242V30.4828H47.5169V23.3104Z" fill="url(#bci_p1)"/><path d="M46.1725 26.4484H5.82767C5.58009 26.4484 5.37939 26.6491 5.37939 26.8966C5.37939 27.1442 5.58009 27.3449 5.82767 27.3449H46.1725C46.4201 27.3449 46.6208 27.1442 46.6208 26.8966C46.6208 26.6491 46.4201 26.4484 46.1725 26.4484Z" fill="#5AA0FF"/></g><defs><linearGradient id="bci_p0" x1="0" y1="0" x2="52" y2="55.5862" gradientUnits="userSpaceOnUse"><stop stop-color="#1B2436"/><stop offset="1" stop-color="#0C1220"/></linearGradient><linearGradient id="bci_p1" x1="0" y1="23.3104" x2="0" y2="30.4828" gradientUnits="userSpaceOnUse"><stop stop-color="#3B8BFF" stop-opacity="0"/><stop offset="0.5" stop-color="#3B8BFF" stop-opacity="0.45"/><stop offset="1" stop-color="#3B8BFF" stop-opacity="0"/></linearGradient><clipPath id="bci_clip"><rect width="52" height="55.5862" fill="white"/></clipPath></defs></svg>',
-bciCheck:'<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7.99984 15.3333C12.0499 15.3333 15.3332 12.05 15.3332 7.99996C15.3332 3.94987 12.0499 0.666626 7.99984 0.666626C3.94975 0.666626 0.666504 3.94987 0.666504 7.99996C0.666504 12.05 3.94975 15.3333 7.99984 15.3333Z" fill="#22C46B"/><path d="M4.6665 8.2L6.93317 10.4L11.3332 6" stroke-width="1.73333" stroke-linecap="round" stroke-linejoin="round" stroke="white"/></svg>'
+bciCheck:'<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7.99984 15.3333C12.0499 15.3333 15.3332 12.05 15.3332 7.99996C15.3332 3.94987 12.0499 0.666626 7.99984 0.666626C3.94975 0.666626 0.666504 3.94987 0.666504 7.99996C0.666504 12.05 3.94975 15.3333 7.99984 15.3333Z" fill="#22C46B"/><path d="M4.6665 8.2L6.93317 10.4L11.3332 6" stroke-width="1.73333" stroke-linecap="round" stroke-linejoin="round" stroke="white"/></svg>',
+bciViewfinderSm:'<svg width="46" height="49" viewBox="0 0 46 49" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="46" height="49" rx="10" fill="url(#bcs_p0)"/><path d="M5 9.66667V6.125C5 5.56141 5.2586 5.02091 5.71892 4.6224C6.17924 4.22388 6.80356 4 7.45455 4H11.5455M34.4545 4H38.5455C39.1964 4 39.8208 4.22388 40.2811 4.6224C40.7414 5.02091 41 5.56141 41 6.125V9.66667M41 32.3333V35.875C41 36.4386 40.7414 36.9791 40.2811 37.3776C39.8208 37.7761 39.1964 38 38.5455 38H34.4545M11.5455 38H7.45455C6.80356 38 6.17924 37.7761 5.71892 37.3776C5.2586 36.9791 5 36.4386 5 35.875V32.3333" stroke-width="0.806897" stroke-linecap="round" stroke="white"/><path d="M37.8966 38H8.10352V42.9655H37.8966V38Z" fill="url(#bcs_p1)"/><path d="M34.4998 13.4355H11.4998C10.4048 13.4355 9.51709 14.3201 9.51709 15.4114V32.7984C9.51709 33.8897 10.4048 34.7743 11.4998 34.7743H34.4998C35.5949 34.7743 36.4826 33.8897 36.4826 32.7984V15.4114C36.4826 14.3201 35.5949 13.4355 34.4998 13.4355Z" fill="white"/><path d="M13.4429 17.3872H12.6895V29.242H13.4429V17.3872Z" fill="#111111"/><path d="M14.9109 17.3872H14.5342V29.242H14.9109V17.3872Z" fill="#111111"/><path d="M17.1306 17.3872H16.7539V29.242H17.1306V17.3872Z" fill="#111111"/><path d="M18.9754 17.3872H18.5986V29.242H18.9754V17.3872Z" fill="#111111"/><path d="M20.8194 17.3872H20.0659V29.242H20.8194V17.3872Z" fill="#111111"/><path d="M23.0393 17.3872H22.6626V29.242H23.0393V17.3872Z" fill="#111111"/><path d="M24.8838 17.3872H24.1304V29.242H24.8838V17.3872Z" fill="#111111"/><path d="M27.1043 17.3872H25.9741V29.242H27.1043V17.3872Z" fill="#111111"/><path d="M28.9483 17.3872H28.1948V29.242H28.9483V17.3872Z" fill="#111111"/><path d="M30.4158 17.3872H30.0391V29.242H30.4158V17.3872Z" fill="#111111"/><path d="M32.259 17.3872H31.8823V29.242H32.259V17.3872Z" fill="#111111"/><path d="M34.4802 17.3872H34.1035V29.242H34.4802V17.3872Z" fill="#111111"/><path d="M36.3242 17.3872H35.5708V29.242H36.3242V17.3872Z" fill="#111111"/><text fill="#111111" font-family="-apple-system,system-ui,sans-serif" font-size="1.86207"><tspan x="15.6716" y="32.4844">0 16000 27512 0</tspan></text><path d="M40.845 23.3146H5.15534C4.93633 23.3146 4.75879 23.4915 4.75879 23.7097C4.75879 23.928 4.93633 24.1049 5.15534 24.1049H40.845C41.064 24.1049 41.2416 23.928 41.2416 23.7097C41.2416 23.4915 41.064 23.3146 40.845 23.3146Z" fill="#5AA0FF"/><defs><linearGradient id="bcs_p0" x1="0" y1="0" x2="45.8277" y2="49.1606" gradientUnits="userSpaceOnUse"><stop stop-color="#1B2436"/><stop offset="1" stop-color="#0C1220"/></linearGradient><linearGradient id="bcs_p1" x1="5.00007" y1="38" x2="5.00007" y2="42.9655" gradientUnits="userSpaceOnUse"><stop stop-color="#3B8BFF" stop-opacity="0"/><stop offset="0.5" stop-color="#3B8BFF" stop-opacity="0.45"/><stop offset="1" stop-color="#3B8BFF" stop-opacity="0"/></linearGradient></defs></svg>',
+lcDismiss:'<svg width="17" height="17" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 5L11.6667 11.6667M11.6667 5L5 11.6667" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" stroke="#8B8FA3"/></svg>'
 };
 /* Small UI glyphs for screens not in the Figma frame (voice flow, review, edit sheet) */
 const IC={
@@ -1153,20 +1164,18 @@ const showBcInline=()=>INLINE_BARCODE&&barcodeEligible()&&S.bc.shown&&!S.bc.used
 function bcInlineHTML(){if(!showBcInline())return '';
  return `<div class="bci"><div class="inl">
   <div class="inl-hd"><span class="inl-eb">${FI.inlCrown}Premium feature</span><button class="inl-x" data-act="bci-close" aria-label="Dismiss">${FI.inlX}</button></div>
-  <div><div class="inl-t1">Skip the typing. Scan it instantly.</div><div class="inl-t2">Log meals <b>3x faster</b> with instant barcode scanning.</div></div>
-  <div class="bci-demo"><span class="bci-vf">${FI.bciViewfinder}</span><div class="bci-res"><span class="inl-badge bci-badge">${FI.inlBolt}Scanned in 1 sec</span>
-   <div class="bci-food">${FI.bciCheck}<div><div class="n">Crunchy Granola Bar</div><div class="s">Nature Valley · 190 cal</div></div></div></div></div>
+  <div class="bci-row"><span class="bci-vfs">${FI.bciViewfinderSm}</span><div class="inl-t1">Skip the typing. Scan it instantly.</div></div>
   <button class="inl-btn" data-act="bci-try">Try Free for this meal</button>
-  <div class="inl-fine">Unlocks barcode scanning &amp; more · Cancel anytime</div>
+  <div class="inl-fine">Free once · No card needed</div>
  </div></div>`}
-const showLunchCoach=()=>S.meal==='Lunch'&&NAV.tab==='history'&&!inSearchMode()&&!S.aiCard.used;
+const showLunchCoach=()=>S.meal==='Lunch'&&(inSearchMode()||NAV.tab==='history')&&!S.aiCard.used&&!S.lcDismissed;
 function lunchCoachHTML(){if(!showLunchCoach())return '';
  if(!S.lcLogged){S.lcLogged=true;setTimeout(()=>log('lunch_coach_card_shown',{meal:'Lunch'}),0)}
  const left=dayLeft();
  return `<div class="lc-wrap"><div class="lc">
-  <div class="lc-hd"><span class="aic-who"><span class="aic-orb">${FI.aicSparkle}</span>AI Coach</span><span class="inl-eb">${FI.inlCrown}Premium</span></div>
+  <div class="lc-hd"><span class="aic-who"><span class="aic-orb">${FI.aicSparkle}</span>AI Coach</span><span class="inl-eb lc-chip">${FI.inlCrown}Premium</span><button class="lc-x" data-act="lc-close" aria-label="Dismiss">${FI.lcDismiss}</button></div>
   <div class="lc-t">Get a lunch that fits your day</div>
-  <div class="lc-b">You have about <b>${left.p} g of protein</b> and <b>${fmtCal(left.kcal)} cal</b> left. AI Coach can suggest a lunch based on what you’ve already eaten.</div>
+  <div class="lc-b">You have about <b>${left.p} g of protein</b> and <b>${fmtCal(left.kcal)} cal</b> left. Have AI Coach suggest a lunch.</div>
   <button class="lc-btn" data-act="lc-coach">${FI.aicSparkle}Suggest a lunch</button>
   <div class="lc-fine">Free once · No card needed</div>
  </div></div>`}
@@ -1174,7 +1183,7 @@ function searchBodyHTML(){
  const t=NAV.tab,isRec=t==='recipes';
  if(inSearchMode()){
   const res=searchResults();
-  return `${mipHTML()}${bcInlineHTML()}${aiCardHTML()}<div class="res-h"><b>Search results</b><span>${res.length} match${res.length===1?'':'es'}</span></div><div class="rows">${res.length?rowsHTML(res,'food',true):`<div class="empty t-sub">No foods match “${esc(S.query)}”</div>`}</div>`;
+  return `${mipHTML()}${bcInlineHTML()}${S.meal==='Lunch'?lunchCoachHTML():aiCardHTML()}<div class="res-h"><b>Search results</b><span>${res.length} match${res.length===1?'':'es'}</span></div><div class="rows">${res.length?rowsHTML(res,'food',true):`<div class="empty t-sub">No foods match “${esc(S.query)}”</div>`}</div>`;
  }
  const tiles=isRec?`<div class="tiles"><button class="tile press" data-act="create-recipe">${FI.rowPlus}Create recipe</button><button class="tile press" data-off="Discover tile">${FI.discover}Discover</button><button class="tile press" data-off="Import tile">${FI.import}Import</button></div>`
   :t==='history'?`<div class="tiles"><button class="tile press" data-act="barcode-tile">${FI.barcode}Barcode scan<span class="lk">${FI.premLock}</span></button><button class="tile press" data-act="voice-log-tile">${FI.voiceLog}Voice log<span class="lk">${FI.premLock}</span></button><button class="tile press" data-off="Meal scan tile">${FI.mealScan}Meal scan<span class="lk">${FI.premLock}</span></button><button class="tile press" data-off="Quick add tile">${FI.quickAdd}Quick add</button></div>`:'';
@@ -1215,7 +1224,7 @@ function barcodeTick(){
 }
 function maybeShowAiCard(why){
  if(NAV.tab==='recipes'||!S.query.trim()||S.aiCard.shown||S.aiCard.used)return;
- if(S.meal==='Snacks')return; // round 2: one upsell per screen; the barcode sheet is the only Snacks upsell
+ if(S.meal==='Snacks'||S.meal==='Lunch')return; // one upsell per screen: barcode card on Snacks, AI Coach card (frame 6) on Lunch
  const mode=CFG.aiCard;if(mode==='off')return;
  if(mode==='after2'&&Date.now()-S.searchAt<120000)return;
  S.aiCard.shown=true;log('ai_card_shown',{trigger:mode,query:S.query,sec_in_search:+((Date.now()-S.searchAt)/1000).toFixed(1),meal:S.meal});
@@ -1233,8 +1242,7 @@ function inlineUpsellHTML(){if(!showInline())return '';
  if(!S.upsellShown){S.upsellShown=true;S.upsellCtx='inline';setTimeout(()=>log('upsell_shown',{trigger:'inline-servings-tap'}),0)}
  return `<div class="inl-slot"><div class="inl" role="region" aria-label="Premium feature: AI Voice">
   <div class="inl-hd"><span class="inl-eb">${FI.inlCrown}Premium feature</span><button class="inl-x" data-act="inl-close" aria-label="Dismiss">${FI.inlX}</button></div>
-  <div class="inl-ct"><span class="inl-orb">${FI.inlMic}</span><div><div class="inl-t1">Log this whole recipe in seconds</div><div class="inl-t2">Just say the ingredients. AI Voice adds them all at once.</div></div></div>
-  <div class="inl-demo"><div class="inl-sp">${FI.inlWave}<i>“…lentils, carrots, beans…”</i></div><span class="inl-badge">${FI.inlBolt}7 ingredients · 1.8s</span></div>
+  <div class="inl-ct inl-ct-sm"><span class="inl-orb inl-orb-sm">${FI.inlMic.replace('width="20" height="20"','width="16.47" height="16.47"')}</span><div class="inl-t1">Log this whole recipe in seconds</div></div>
   <button class="inl-btn" data-act="inl-try">${FI.inlMicBtn}Try Free for this meal</button>
   <div class="inl-fine">Free for this recipe · No subscription needed</div>
  </div></div>`}
@@ -1676,6 +1684,7 @@ const ACT={
   else{unlogSource(r.id);const k=S.visitAdded.lastIndexOf(r.name);if(k>=0)S.visitAdded.splice(k,1);S.coachAdded--;log('coach_remove',{item:r.name})}
   el.classList.toggle('done',r.added);el.textContent=r.added?'Added ✓':'Add';renderToday()},
  'analyze'(el){const m=el.dataset.meal;S.anMeal=m;const st=mealStats(m);log('analyze_open',{meal:m,protein_g:st.p,protein:RLBL[rateP(st.p)],fiber_g:st.f,fiber:RLBL[rateF(st.f)]});openSheet('analyze');log('analysis_coach_card_shown',{meal:m,suggests:nextMealFor()})},
+ 'lc-close'(){log('lunch_coach_close',{meal:'Lunch'});S.lcDismissed=true;refreshRows()},
  'lc-coach'(){log('lunch_coach_tap',{meal:'Lunch'});const qi=$('#qInput');if(qi)qi.blur();openCoach(null,'lunch-card',{kind:'meal',meal:'Lunch',from:'Lunch search'})},
  'an-close'(){log('analysis_close',{meal:S.anMeal});closeSheet()},
  'an-ideas'(){log('analysis_free_ideas_tap',{meal:S.anMeal});closeSheet(()=>toast('Meal ideas aren’t part of this prototype'))},
@@ -1804,7 +1813,7 @@ function refreshEngineLabel(){const el=$('#pEng');if(!el)return;const l=engineLa
 function task3(s){const E=s.events,f=t=>E.find(e=>e.type===t),lcs=f('lunch_coach_card_shown'),an=f('analyze_open'),a=[an,lcs].filter(Boolean).sort((x,y)=>x.t-y.t)[0],tap=f('analysis_coach_tap')||f('lunch_coach_tap'),co=E.find(e=>e.type==='coach_open'&&(e.detail.via==='analysis'||e.detail.via==='lunch-card'));
  const forMeal=(tap&&tap.detail.suggests)||(E.find(e=>e.type==='analysis_coach_card_shown')||{detail:{}}).detail.suggests||'Lunch';
  const logged=E.find(e=>e.type==='food_logged'&&e.detail.meal===forMeal&&(!a||e.t>a.t));
- const choice=f('analysis_free_ideas_tap')?'Free ideas link':(f('analysis_close')||f('analysis_dismiss_outside'))?'Closed':(f('analysis_coach_card_shown')||lcs)?'No action':'Not shown';
+ const choice=f('analysis_free_ideas_tap')?'Free ideas link':f('lunch_coach_close')?'Closed (X on Lunch screen)':(f('analysis_close')||f('analysis_dismiss_outside'))?'Closed':(f('analysis_coach_card_shown')||lcs)?'No action':'Not shown';
  const inCoach=co?E.filter(e=>e.t>=co.t):[];const c=t=>inCoach.filter(e=>e.type===t).length;
  const sawWhere=[f('analysis_coach_card_shown')?'Analyze sheet':'',lcs?'Lunch screen':''].filter(Boolean).join(' + ');
  return {opened:an?'yes ('+an.detail.meal+')':'no',saw:sawWhere?'yes ('+sawWhere+')':'no',choice:tap&&tap.type==='lunch_coach_tap'?'Tried it (Lunch screen)':tap?'Tried it (Analyze sheet)':choice,chat:co?'yes':'no',
