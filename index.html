@@ -66,6 +66,10 @@ svg{display:block;flex:none}
 .days{display:flex;gap:10px}
 .day{display:flex;flex-direction:column;align-items:center;gap:5px;color:var(--text2)}
 .day i{width:32px;height:32px;border-radius:16px;background:var(--sunken);border:1px dashed var(--divider)}
+.day.today{color:var(--text);font-weight:600}
+.day.done i{background:var(--brand);border:1px solid var(--brand);display:grid;place-items:center}
+.day.done i svg{width:18px;height:18px}
+.flame.on path{fill:#FF8A00}
 .vdiv{width:1px;height:36px;background:var(--divider)}
 .flame{position:relative;width:36px;height:44px}
 .flame .ic{position:absolute;left:2px;top:0}
@@ -1096,6 +1100,7 @@ function markStep(n){const li=$('#st'+n);if(li)li.classList.add('done')}
 /* ================= Screens ================= */
 function sumMacros(list){return list.reduce((a,x)=>{if(x.m){a.c+=x.m.c;a.f+=x.m.f;a.p+=x.m.p}return a},{c:0,f:0,p:0})}
 const gfmt=v=>{const r=Math.round(v);return (r===0&&v>0.05?'<1':String(r))+'g'};
+function loggedToday(){return Object.values(S.logged).some(a=>a&&a.length)}
 function renderToday(){
  const cal=MEALS.flatMap(m=>S.logged[m]).reduce((a,x)=>a+(x.kcal||0),0);
  const left=1600-cal;
@@ -1112,7 +1117,7 @@ function renderToday(){
  <div style="height:var(--top);flex:none;background:#e3f4ff"></div>
  <div class="scroll">
   <div class="today-head"><div class="date-pick tt">Today${fi('caretDown')}</div></div>
-  <div class="streak"><div class="days">${['S','M','T','W','T','F','S'].map(d=>`<div class="day t-foot"><i></i>${d}</div>`).join('')}</div><div class="vdiv"></div><div class="flame">${fi('flame')}<b>0</b></div></div>
+  <div class="streak"><div class="days">${['S','M','T','W','T','F','S'].map((d,i)=>{const isT=i===new Date().getDay(),done=isT&&loggedToday();return `<div class="day t-foot${isT?' today':''}${done?' done':''}"><i>${done?'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':''}</i>${d}</div>`}).join('')}</div><div class="vdiv"></div><div class="flame${loggedToday()?' on':''}">${fi('flame')}<b>${loggedToday()?1:0}</b></div></div>
   <div class="today-content">
    <div class="card"><div class="t-sub" style="font-weight:600">Calories</div>
     <div class="row2"><div class="val"><span class="big">${fmtCal(cal)} cal</span><span class="goal">/ 1,600</span></div><div class="val"><span class="mid">${fmtCal(left)}</span><span class="goal">left</span></div></div>
