@@ -125,6 +125,11 @@ svg{display:block;flex:none}
 .nav .trail{position:absolute;right:6px;top:4px;width:44px;height:44px;display:grid;place-items:center}
 .nav .ctr{position:absolute;left:50%;top:15px;transform:translateX(-50%);display:flex;align-items:center;gap:6px;white-space:nowrap}
 .nav .picker{color:var(--brand)}
+.mm-scrim{position:absolute;inset:0;z-index:40;background:rgba(0,0,0,.06)}
+.mm{position:absolute;z-index:41;left:50%;transform:translateX(-50%);top:calc(var(--top) + 48px);width:256px;background:rgba(244,245,248,.97);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-radius:14px;box-shadow:0 10px 40px rgba(0,0,0,.18);overflow:hidden}
+.mm button{display:block;width:100%;text-align:left;padding:13px 17px;font-size:17px;color:#000;background:none;border:0;border-top:.5px solid rgba(60,60,67,.22)}
+.mm button:first-child{border-top:0}
+.mm button:active{background:rgba(0,0,0,.06)}
 .search-wrap{padding:4px 16px 0;flex:none}
 .searchf{height:42px;border:1px solid var(--divider);border-radius:999px;background:#fff;display:flex;align-items:center;gap:10px;padding:0 16px}
 .searchf input{border:0;outline:0;flex:1;min-width:0;background:transparent;font-size:17px;line-height:22px;letter-spacing:-.43px}
@@ -554,6 +559,7 @@ svg{display:block;flex:none}
 }
 .panel{position:fixed;top:0;right:0;bottom:0;width:420px;max-width:100vw;background:#fff;z-index:1000;box-shadow:-10px 0 40px rgba(0,0,0,.2);transform:translateX(105%);transition:transform .3s;display:flex;flex-direction:column;font-size:14px;color:#222}
 .panel.open{transform:none}
+.mod-btn,.panel{display:none!important} /* moderator panel removed for now */
 .p-head{display:flex;justify-content:space-between;align-items:center;padding:calc(env(safe-area-inset-top,0px) + 14px) 16px 12px;border-bottom:1px solid #eee}
 .p-head b{font-size:16px}
 .p-body{flex:1;overflow-y:auto;padding:4px 16px 40px}
@@ -913,7 +919,6 @@ function plantError(items){
  else{let w=WRONG[it.foodId];if(!w){const k=FOODS.findIndex(f=>f.id===it.foodId);w=FOODS[(k+1)%FOODS.length].id}const wf=FOODMAP[w];items[i]=Object.assign({},it,{foodId:wf.id,name:wf.name,planted:'wrong',trueFood:it.foodId})}
 }
 
-
 /* ================= Config, state, logging ================= */
 const DEFAULT_SCRIPT='1 banana, 1/2 cup of strawberries, 1/2 cup milk.';
 const OLD_SCRIPTS=['One cup of toor dal, two carrots, a cup of green beans, one onion, two tomatoes, one tablespoon sambar powder, half teaspoon turmeric, two tablespoons ghee, salt to taste.'];
@@ -1088,7 +1093,6 @@ function startProcessing(text){
 }
 function markStep(n){const li=$('#st'+n);if(li)li.classList.add('done')}
 
-
 /* ================= Screens ================= */
 function sumMacros(list){return list.reduce((a,x)=>{if(x.m){a.c+=x.m.c;a.f+=x.m.f;a.p+=x.m.p}return a},{c:0,f:0,p:0})}
 const gfmt=v=>{const r=Math.round(v);return (r===0&&v>0.05?'<1':String(r))+'g'};
@@ -1122,7 +1126,7 @@ function renderToday(){
  <div class="tabbar">
   <div class="tab on" data-off="Today tab">${fi('home')}Today</div>
   <div class="tab" data-off="Plan tab">${fi('plan')}Plan</div>
-  <div class="tab" data-off="Log (+) button"><span class="fab">${FI.fab}</span></div>
+  <button class="tab" data-act="fab-log" aria-label="Log food" style="background:none;border:0;padding:0;font:inherit;color:inherit"><span class="fab">${FI.fab}</span></button>
   <div class="tab" data-off="Progress tab">${fi('progress')}Progress</div>
   <div class="tab" data-off="More tab">${fi('more')}More</div>
  </div>`;
@@ -1201,7 +1205,7 @@ function renderSearch(){
  const tab=(k,l)=>`<button class="utab t-body ${t===k?'on':''}" data-act="tab" data-tab="${k}"><span>${l}</span><i></i></button>`;
  $('#sSearch').innerHTML=`
   <div style="padding-top:var(--top);flex:none"></div>
-  <div class="nav"><button class="lead" data-act="search-back" aria-label="Back">${FI.arrowLeft}</button><button class="ctr picker t-headline" data-off="Meal picker">${isRec?'Select a Meal':esc(S.meal)}${FI.pickerCaret}</button></div>
+  <div class="nav"><button class="lead" data-act="search-back" aria-label="Back">${FI.arrowLeft}</button><button class="ctr picker t-headline" data-act="meal-picker">${isRec||!S.meal?'Select a Meal':esc(S.meal)}${FI.pickerCaret}</button></div>
   <div class="search-wrap"><label class="searchf">${FI.search}<input id="qInput" placeholder="${isRec?'Search my recipes...':'Search foods, brands, fl...'}" value="${esc(S.query)}" autocomplete="off" enterkeyhint="search"><button class="sclear" data-act="search-clear" aria-label="Clear search" style="${S.query?'':'display:none'}">${FI.searchClear}</button></label></div>
   <div class="tabs" id="sTabs" style="${inSearchMode()?'display:none':''}">${tab('history','History')}${tab('meals','My Meals')}${tab('recipes','My Recipes')}${tab('foods','My Foods')}</div>
   <div class="scroll" id="searchScroll"><div id="sBody">${searchBodyHTML()}</div></div>
@@ -1287,7 +1291,11 @@ function renderAdd(){
  }
 }
 function syncTheme(){const c=COACH_OPEN?'#b9d6f9':SCAN_OPEN?'#1b2436':VOPEN?'#ffffff':NAV.add?'#f6f7f9':NAV.search?'#ebebf0':'#e3f4ff';const m=$('#themeColor');if(m&&m.content!==c)m.content=c;if(!window.matchMedia('(min-width:600px) and (min-height:780px)').matches)document.body.style.background=c}
-function openSearch(meal){setTimeout(syncTheme,0);S.meal=meal;S.query='';S.searchAt=Date.now();S.bc.dueAt=0;S.visitAdded=[];S.aiCard.shown=false;if(!S.aiCard.used)S.aiCard.dismissed=false;NAV.search=true;NAV.tab='history';renderSearch();$('#sToday').classList.add('behind');$('#sSearch').classList.remove('off-right');log('screen_view',{screen:'food-search',meal})}
+let PENDING_ACT=null;
+function closeMealMenu(){document.querySelectorAll('#sSearch .mm,#sSearch .mm-scrim').forEach(n=>n.remove())}
+function toggleMealMenu(){const box=$('#sSearch');if(box.querySelector('.mm')){closeMealMenu();return}log('meal_picker_open');
+ box.insertAdjacentHTML('beforeend',`<div class="mm-scrim" data-act="meal-menu-close"></div><div class="mm" role="menu">${['Breakfast','Lunch','Dinner','Snacks'].map(m=>`<button role="menuitem" data-act="meal-choose" data-meal="${m}">${m}</button>`).join('')}</div>`)}
+function openSearch(meal){closeMealMenu();PENDING_ACT=null;setTimeout(syncTheme,0);S.meal=meal;S.query='';S.searchAt=Date.now();S.bc.dueAt=0;S.visitAdded=[];S.aiCard.shown=false;if(!S.aiCard.used)S.aiCard.dismissed=false;NAV.search=true;NAV.tab='history';renderSearch();$('#sToday').classList.add('behind');$('#sSearch').classList.remove('off-right');log('screen_view',{screen:'food-search',meal})}
 function closeSearch(){setTimeout(syncTheme,0);NAV.search=false;$('#sSearch').classList.add('off-right');$('#sToday').classList.remove('behind');renderToday();log('screen_view',{screen:'today'})}
 function openAdd(){setTimeout(syncTheme,0);
  Object.assign(S,{inlineReady:false,title:'',servings:'',bulk:CFG.bulkDefault,bulkText:'',ingredients:[],err:{}});
@@ -1683,6 +1691,10 @@ const ACT={
  'scan-log'(){const r=S.brands.find(b=>b.name==='Granola Bar, Crunchy Oats ’n Honey')||S.brands[0];r.added=true;S.logged[S.meal].push(diaryEntry(r,'food'));S.visitAdded.push(r.name);S.bc.used=true;log('barcode_logged',{meal:S.meal,product:r.name});closeScanner();refreshRows();renderToday();setTimeout(()=>toast(`Logged to ${S.meal} · free scan used`,{label:'Upgrade',act:'upgrade'}),400)},
  'aic-dismiss'(){log('ai_card_dismiss',{query:S.query});S.aiCard.dismissed=true;refreshRows()},
  'aic-chip'(el){const c=el.dataset.chip;log('ai_card_chip',{chip:c,meal:S.meal});if(c==='voice')startAiVoice('chip');else if(c==='photo')toast('Photo logging isn’t part of this prototype');else openCoach(c,'chip')},
+ 'fab-log'(){log('fab_log_tap');openSearch('')},
+ 'meal-picker'(){toggleMealMenu()},
+ 'meal-choose'(el){const m=el.dataset.meal,was=S.meal;closeMealMenu();log('meal_selected',{meal:m,from:was||'none'});S.meal=m;renderSearch();if(PENDING_ACT){const p=PENDING_ACT;PENDING_ACT=null;const n=document.querySelector(p.sel);if(n){const fn=ACT[n.dataset.act];if(fn)fn(n)}}},
+ 'meal-menu-close'(){closeMealMenu();PENDING_ACT=null},
  'aic-cta'(){log('ai_card_cta',{query:S.query,meal:S.meal});if(S.meal==='Snacks')openCoach(null,'cta');else startAiVoice('cta')},
  'coach-add'(el){const r=S.brands.find(b=>b.id===el.dataset.id);if(!r)return;r.added=!r.added;
   if(r.added){S.logged[S.meal].push(diaryEntry(r,'food'));S.visitAdded.push(r.name);S.coachAdded++;log('coach_add',{item:r.name,kind:el.dataset.kind,meal:S.meal})}
@@ -1799,6 +1811,9 @@ phone.addEventListener('click',e=>{
  if(swSwallow){swSwallow=false;return}
  if(e.target.closest('.tt')){const now=Date.now();titleTaps=titleTaps.filter(x=>now-x<800);titleTaps.push(now);if(titleTaps.length>=3){titleTaps=[];togglePanel(true)}return} // moderator gesture: not logged
  const el=e.target.closest('[data-act]');
+ if(el&&NAV.search&&!S.meal&&!['meal-picker','meal-choose','meal-menu-close','search-back','search-clear','tab'].includes(el.dataset.act)&&el.closest('#sSearch')){
+  const sel=el.dataset.id?`#sSearch [data-act="${el.dataset.act}"][data-id="${CSS.escape(el.dataset.id)}"]`:`#sSearch [data-act="${el.dataset.act}"]`;
+  PENDING_ACT={sel};log('needs_meal_first',{act:el.dataset.act});toggleMealMenu();if(!$('#sSearch .mm'))toggleMealMenu();return}
  if(Date.now()-sheetAt<450)return; // swallow the tap that opened the sheet (touch devices)
  if(el){const fn=ACT[el.dataset.act];if(fn)fn(el,e);return}
  const off=e.target.closest('[data-off]');
@@ -1806,6 +1821,7 @@ phone.addEventListener('click',e=>{
  if(!e.target.closest('button,input,textarea,select,label,a'))log('dead_tap',{on:describe(e.target)});
 });
 
+const PANEL_OFF=true; // moderator panel removed for now (set false to bring it back)
 /* ================= Moderator panel ================= */
 function engineLabel(){
  if(CFG.engine==='sim')return {t:'<b>Simulated voice (Wizard of Oz).</b> When the participant taps the mic, the script below types out as if heard. Ask them to read the recipe card aloud.',w:false};
@@ -1936,7 +1952,7 @@ function updateRecStatus(){
  if(isRec()){el.className='rec on';el.innerHTML=`<span class="rd"></span><b>Recording · ${esc(SESSION.participant)}</b>${done?`<span style="font-size:12px">task done at ${fmtT(done.t)}</span>`:''}<span class="rt">${el2}</span>`}
  else{el.className='rec ended';el.innerHTML=`<span class="rd"></span><b>Ended · ${esc(SESSION.participant)}</b><span style="font-size:12px">saved</span><span class="rt">${el2}</span>`}
 }
-function togglePanel(open){const p=$('#panel');const o=open==null?!p.classList.contains('open'):open;p.classList.toggle('open',o);if(o)renderPanel()}
+function togglePanel(open){if(PANEL_OFF){const pp=$('#panel');if(pp)pp.classList.remove('open');return}const p=$('#panel');const o=open==null?!p.classList.contains('open'):open;p.classList.toggle('open',o);if(o)renderPanel()}
 const SHEET_URL='https://docs.google.com/spreadsheets/d/1tJA08tz9-BHAgo8SPZPRGJAEIhZ1JaeC2AgLJKnx_7w/edit';
 const tsvq=v=>String(v==null?'':v).replace(/[\t\r\n]+/g,' ').trim();
 function participantRowsHTML(){const d=doneSessions();if(!d.length)return '<div class="p-sub">Rows appear here once you end a session.</div>';
@@ -2056,7 +2072,6 @@ $('#panel').addEventListener('input',e=>{if(e.target.dataset.pset==='script'){CF
 $('#modBtn').addEventListener('click',()=>togglePanel());
 document.addEventListener('keydown',e=>{if(e.shiftKey&&(e.key==='M'||e.key==='m')&&!/input|textarea|select/i.test(e.target.tagName)){e.preventDefault();togglePanel()}if(e.key==='Escape'&&$('#panel').classList.contains('open'))togglePanel(false)});
 setInterval(()=>{const c=$('#clock');if(c){const d=new Date();c.textContent=(d.getHours()%12||12)+':'+String(d.getMinutes()).padStart(2,'0')}if($('#panel').classList.contains('open'))updateRecStatus()},1000);
-
 
 /* ================= Swipe to delete (My Recipes rows + Today diary items) ================= */
 const SW_W=88;let SWG={sw:null},openSw=null,swSwallow=false,lastDeleted=null,lastDiaryDeleted=null;
