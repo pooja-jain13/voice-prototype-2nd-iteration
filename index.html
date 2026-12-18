@@ -1111,7 +1111,7 @@ function renderToday(){
  $('#sToday').innerHTML=`
  <div style="height:var(--top);flex:none;background:#e3f4ff"></div>
  <div class="scroll">
-  <div class="today-head"><div class="date-pick tt">Today${fi('caretDown')}</div><button class="btn-prem press" data-off="Go Premium">Go Premium</button></div>
+  <div class="today-head"><div class="date-pick tt">Today${fi('caretDown')}</div></div>
   <div class="streak"><div class="days">${['S','M','T','W','T','F','S'].map(d=>`<div class="day t-foot"><i></i>${d}</div>`).join('')}</div><div class="vdiv"></div><div class="flame">${fi('flame')}<b>0</b></div></div>
   <div class="today-content">
    <div class="card"><div class="t-sub" style="font-weight:600">Calories</div>
@@ -1154,7 +1154,8 @@ function mipHTML(){
  if(!S.visitAdded.length)return '';
  return `<div class="mip" data-off="Meal in progress strip">${FI.mipCheck}<p><b>${S.visitAdded.length} added:</b> ${esc(S.visitAdded.join(', ').toLowerCase())}</p><span class="el">${FI.mipClock}<span id="mipTime">${fmtT(Date.now()-S.searchAt)}</span></span></div>`;
 }
-function aiCardHTML(){
+function aiCardHTML(){return ''; // search AI Coach card removed for Breakfast/Dinner/Snacks (Lunch uses the frame 6 card)
+
  const c=S.aiCard;if(!c.shown||c.dismissed)return '';
  if(S.meal==='Snacks')return `<div class="aic"><div class="aic-hd"><span class="aic-who"><span class="aic-orb">${FI.aicSparkle}</span>AI Coach</span><button class="aic-x" data-act="aic-dismiss" aria-label="Dismiss">${FI.aicDismiss}</button></div>
   <h3>Want to upgrade this snack?</h3><p>Let AI Coach suggest pairings or swaps to help you hit your remaining protein and fiber goals.</p>
@@ -1230,7 +1231,8 @@ function barcodeTick(){
  if(INLINE_BARCODE){refreshRows();return}
  openSheet('barcode');
 }
-function maybeShowAiCard(why){
+function maybeShowAiCard(why){return; // card removed
+
  if(NAV.tab==='recipes'||!S.query.trim()||S.aiCard.shown||S.aiCard.used)return;
  if(S.meal==='Snacks'||S.meal==='Lunch')return; // one upsell per screen: barcode card on Snacks, AI Coach card (frame 6) on Lunch
  const mode=CFG.aiCard;if(mode==='off')return;
